@@ -1,0 +1,14 @@
+.venv/
+.env*
+!.env.example
+.local/
+*.log
+__pycache__/
+.pytest_cache/
+*.egg-info/
+.pbi/
+*.csv
+*.xlsx
+*.pbix.tmp
+*.pbip.user
+build/
