@@ -1,0 +1,19 @@
+dataset = "42986a95-be23-436e-af15-7c6bf292a2e1"
+
+[[resource]]
+name = "FY2019-23"
+id = "bba4c959-53ca-4d23-9cde-da3ce771bba2"
+date_format = "%Y-%m-%d"
+columns = ["Incentive Request Date", "Purchase or Lease", "Dealership Province/Territory", "Vehicle Make", "Vehicle Model", "Battery, Plug-in Hybrid, or Fuel Cell EV (BEV, PHEV or FCEV)"]
+
+[[resource]]
+name = "FY2023-24"
+id = "33f35447-fd93-45bc-866c-866aba4b2f4e"
+date_format = "%Y-%m-%d"
+columns = ["Incentive Request Date", "Purchase or Lease", "Dealership Province/Territory", "Vehicle Make", "Vehicle Model", "Battery, Plug-in Hybrid, or Fuel Cell EV (BEV, PHEV or FCEV)"]
+
+[[resource]]
+name = "FY2024-25"
+id = "167cec08-777a-4b29-a3a7-eda79f799bae"
+date_format = "%Y-%m-%d"
+columns = ["Incentive Request Date", "Purchase or Lease", "Dealership Province/Territory", "Vehicle Make", "Vehicle Model", "Battery, Plug-in Hybrid, or Fuel Cell EV (BEV, PHEV or FCEV)"]
