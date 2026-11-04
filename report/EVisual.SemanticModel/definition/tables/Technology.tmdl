@@ -1,0 +1,19 @@
+table Technology
+	lineageTag: 464410b2-07e1-4758-9e75-97deaba1e6b7
+
+	column powertrain
+		dataType: string
+		isHidden
+		lineageTag: be82216f-a9ed-401e-97b5-035b84e5244e
+		summarizeBy: none
+		sourceColumn: powertrain
+
+		changedProperty = IsHidden
+
+	partition Technology = m
+		mode: import
+		source = Table.Distinct(Table.SelectColumns(Requests, {"powertrain"}))
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

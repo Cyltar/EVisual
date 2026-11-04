@@ -1,0 +1,157 @@
+Selected year =
+    SELECTEDVALUE(Years[Year],2024)
+
+Selected month =
+    SELECTEDVALUE(Months[Number],12)
+
+Annual =
+    SELECTEDVALUE(Period[Period],"Monthly")="Annual"
+
+Caption =
+    "Purchases"
+
+Anchor =
+    DATE([Selected year],IF([Annual],1,[Selected month]),1)
+
+Period label =
+    FORMAT([Anchor],IF([Annual],"yyyy","MMM yyyy"))
+
+Requests in scope =
+    SUM(Requests[request_count])
+
+Volume =
+    COALESCE([Requests in scope], 0)
+
+Value shown =
+    [Volume]
+
+Total =
+    VAR d = [Anchor] VAR untilDate = EDATE(d,IF([Annual],12,1)) RETURN CALCULATE([Volume],FILTER(ALL(Dates),Dates[Day]>=d && Dates[Day]<untilDate))
+
+Displayed =
+    VAR d = [Anchor] VAR untilDate = EDATE(d,IF([Annual],12,1)) RETURN CALCULATE([Value shown],FILTER(ALL(Dates),Dates[Day]>=d && Dates[Day]<untilDate))
+
+Previous value =
+    VAR d = EDATE([Anchor],-IF([Annual],12,1)) RETURN IF(YEAR(d)>=2022,CALCULATE([Displayed],REMOVEFILTERS(Years),REMOVEFILTERS(Months),Years[Year]=YEAR(d),Months[Number]=MONTH(d)))
+
+Previous growth =
+    IF([Total]>0,DIVIDE([Displayed]-[Previous value],[Previous value]))
+
+Last year value =
+    VAR d = EDATE([Anchor],-12) RETURN IF(YEAR(d)>=2022,CALCULATE([Displayed],REMOVEFILTERS(Years),REMOVEFILTERS(Months),Years[Year]=YEAR(d),Months[Number]=MONTH(d)))
+
+Last year growth =
+    IF([Total]>0,DIVIDE([Displayed]-[Last year value],[Last year value]))
+
+Axis value =
+    IF([Annual] || SELECTEDVALUE(Dates[Year],[Selected year])=[Selected year],IF([Annual],[Value shown],VAR y = [Selected year] RETURN CALCULATE([Value shown],Dates[Year]=y)))
+
+Battery electric =
+    CALCULATE([Axis value],KEEPFILTERS(Technology[powertrain]="BEV"))
+
+BEV point =
+    IF(IF([Annual],SELECTEDVALUE(Dates[Year])=[Selected year],SELECTEDVALUE(Dates[Number])=[Selected month]),[Battery electric])
+
+BEV total =
+    CALCULATE([Displayed],KEEPFILTERS(Technology[powertrain]="BEV"))
+
+Plug-in hybrid =
+    CALCULATE([Axis value],KEEPFILTERS(Technology[powertrain]="PHEV"))
+
+PHEV point =
+    IF(IF([Annual],SELECTEDVALUE(Dates[Year])=[Selected year],SELECTEDVALUE(Dates[Number])=[Selected month]),[Plug-in hybrid])
+
+PHEV total =
+    CALCULATE([Displayed],KEEPFILTERS(Technology[powertrain]="PHEV"))
+
+Units =
+    "Purchases"
+
+Heading =
+    IF([Annual],"Annual purchases","Monthly purchases")
+
+Summary =
+    [Period label] & "     |     " & [Units] & "   " & FORMAT([Displayed],"#,0") & "     |     BEV   " & FORMAT([BEV total],"#,0") & "     |     PHEV   " & FORMAT([PHEV total],"#,0")
+
+Growth =
+    VAR mom = [Previous growth]
+    VAR yoy = [Last year growth]
+    RETURN
+        IF(
+            [Total] > 0,
+            IF(
+                NOT [Annual],
+                "MoM   " &
+                IF(
+                    ISBLANK(mom),
+                    "–",
+                    FORMAT(mom, "+0.0%;-0.0%;0%")
+                ) & "      "
+            ) &
+            "YoY   " &
+            IF(
+                ISBLANK(yoy),
+                "–",
+                FORMAT(yoy, "+0.0%;-0.0%;0%")
+            )
+        )
+
+Left brand =
+    VAR pool = FILTER(ALL(Vehicle[make]),[Total]>0) VAR best = TOPN(1,pool,[Total],DESC,Vehicle[make],ASC) RETURN SELECTEDVALUE(LeftChoice[make],MAXX(best,Vehicle[make]))
+
+Left model =
+    IF(ISFILTERED(LeftChoice[model]),SELECTEDVALUE(LeftChoice[model]))
+
+Left name =
+    [Left brand] & IF(NOT ISBLANK([Left model])," · " & [Left model])
+
+Left series =
+    VAR brand = [Left brand] VAR trimName = [Left model] RETURN IF(NOT ISBLANK(brand),CALCULATE([Axis value],FILTER(ALL(Vehicle),Vehicle[make]=brand && (ISBLANK(trimName) || Vehicle[model]=trimName))))
+
+Left count =
+    VAR brand = [Left brand] VAR trimName = [Left model] RETURN IF(NOT ISBLANK(brand),CALCULATE([Total],FILTER(ALL(Vehicle),Vehicle[make]=brand && (ISBLANK(trimName) || Vehicle[model]=trimName))))
+
+Right brand =
+    VAR pool = FILTER(ALL(Vehicle[make]),[Total]>0 && Vehicle[make]<>[Left brand]) VAR best = TOPN(1,pool,[Total],DESC,Vehicle[make],ASC) RETURN SELECTEDVALUE(RightChoice[make],MAXX(best,Vehicle[make]))
+
+Right model =
+    IF(ISFILTERED(RightChoice[model]),SELECTEDVALUE(RightChoice[model]))
+
+Right name =
+    [Right brand] & IF(NOT ISBLANK([Right model])," · " & [Right model])
+
+Right series =
+    VAR brand = [Right brand] VAR trimName = [Right model] RETURN IF(NOT ISBLANK(brand),CALCULATE([Axis value],FILTER(ALL(Vehicle),Vehicle[make]=brand && (ISBLANK(trimName) || Vehicle[model]=trimName))))
+
+Right count =
+    VAR brand = [Right brand] VAR trimName = [Right model] RETURN IF(NOT ISBLANK(brand),CALCULATE([Total],FILTER(ALL(Vehicle),Vehicle[make]=brand && (ISBLANK(trimName) || Vehicle[model]=trimName))))
+
+Comparison =
+    [Period label] & "    |    " & [Left name] & "   " & FORMAT([Left count],"#,0") & "    |    " & [Right name] & "   " & FORMAT([Right count],"#,0")
+
+Gap =
+    SWITCH(TRUE(),ISBLANK([Left brand]) || ISBLANK([Right brand]),"Broaden the dealership or powertrain filter, or select two models.",[Left name]=[Right name],"Choose a different brand or model on one side.","Absolute gap   " & FORMAT(ABS([Left count]-[Right count]),"#,0") & "   ·   " & [Caption])
+
+Battery electric detail =
+    VAR n = [Battery electric]
+    RETURN
+        IF(
+            ISBLANK(n),
+            "–",
+            FORMAT(n, "#,0")
+        )
+
+Plug-in hybrid detail =
+    VAR n = [Plug-in hybrid]
+    RETURN
+        IF(
+            ISBLANK(n),
+            "–",
+            FORMAT(n, "#,0")
+        )
+
+Left detail =
+    [Left name] & "    " & FORMAT([Left series],"#,0")
+
+Right detail =
+    [Right name] & "    " & FORMAT([Right series],"#,0")

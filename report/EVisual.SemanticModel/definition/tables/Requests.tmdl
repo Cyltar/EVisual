@@ -1,0 +1,265 @@
+table Requests
+	lineageTag: 8db4dca0-c04e-41b0-be4c-6bc06482b1bf
+
+	measure 'Selected year' = SELECTEDVALUE(Years[Year],2024)
+		lineageTag: 03e53340-8004-49be-b71d-6879d24c4bfe
+
+	measure 'Selected month' = SELECTEDVALUE(Months[Number],12)
+		lineageTag: b5706c85-9f00-40fc-b9ab-1258ec3f355a
+
+	measure Annual = SELECTEDVALUE(Period[Period],"Monthly")="Annual"
+		lineageTag: a8f887d4-9012-427b-9fc2-d26a3c7f461a
+
+	measure Caption = "Purchases"
+		lineageTag: b8f354a7-347c-4dfe-ae2c-3cf6b4c89a02
+
+	measure Anchor = DATE([Selected year],IF([Annual],1,[Selected month]),1)
+		lineageTag: 78fff3af-d1ef-4758-be7e-b28047807a2d
+
+	measure 'Period label' = FORMAT([Anchor],IF([Annual],"yyyy","MMM yyyy"))
+		lineageTag: ee7a7ede-78d3-4b62-9250-3f7c66d1b694
+
+	measure 'Requests in scope' =
+
+			SUM(Requests[request_count])
+		formatString: #,0
+		lineageTag: 6295cf96-d6e9-452b-8bf5-7ad3f68003f1
+
+	measure Volume = COALESCE([Requests in scope], 0)
+		formatString: #,0
+		lineageTag: 97a48bff-28bb-4bdd-ac28-5fcc15cea5b2
+
+	measure 'Value shown' = [Volume]
+		formatString: #,0
+		lineageTag: 7978c187-ea78-4ae7-9eaf-a890dbcb5f7d
+
+	measure Total = VAR d = [Anchor] VAR untilDate = EDATE(d,IF([Annual],12,1)) RETURN CALCULATE([Volume],FILTER(ALL(Dates),Dates[Day]>=d && Dates[Day]<untilDate))
+		formatString: #,0
+		lineageTag: 795deb03-885b-41a9-8153-d498a5f8f06e
+
+	measure Displayed = VAR d = [Anchor] VAR untilDate = EDATE(d,IF([Annual],12,1)) RETURN CALCULATE([Value shown],FILTER(ALL(Dates),Dates[Day]>=d && Dates[Day]<untilDate))
+		formatString: #,0
+		lineageTag: f1ca2691-474a-4add-9588-1228efb3da38
+
+	measure 'Previous value' = VAR d = EDATE([Anchor],-IF([Annual],12,1)) RETURN IF(YEAR(d)>=2022,CALCULATE([Displayed],REMOVEFILTERS(Years),REMOVEFILTERS(Months),Years[Year]=YEAR(d),Months[Number]=MONTH(d)))
+		formatString: #,0
+		lineageTag: 333771c4-7b56-4e1e-9b37-16116628178f
+
+	measure 'Previous growth' = IF([Total]>0,DIVIDE([Displayed]-[Previous value],[Previous value]))
+		formatString: 0.0%
+		lineageTag: ca152380-eb36-4fa1-9002-03fa5630f297
+
+	measure 'Last year value' = VAR d = EDATE([Anchor],-12) RETURN IF(YEAR(d)>=2022,CALCULATE([Displayed],REMOVEFILTERS(Years),REMOVEFILTERS(Months),Years[Year]=YEAR(d),Months[Number]=MONTH(d)))
+		formatString: #,0
+		lineageTag: 61a15389-3cec-4d9c-85fe-e653b5de588b
+
+	measure 'Last year growth' = IF([Total]>0,DIVIDE([Displayed]-[Last year value],[Last year value]))
+		formatString: 0.0%
+		lineageTag: d5da1d64-e78d-43f6-8a3c-210b2ec24f3c
+
+	measure 'Axis value' = IF([Annual] || SELECTEDVALUE(Dates[Year],[Selected year])=[Selected year],IF([Annual],[Value shown],VAR y = [Selected year] RETURN CALCULATE([Value shown],Dates[Year]=y)))
+		formatString: #,0
+		lineageTag: ae3257fa-2830-4e1f-8ae4-284f5a7e7712
+
+	measure 'Battery electric' = CALCULATE([Axis value],KEEPFILTERS(Technology[powertrain]="BEV"))
+		formatString: #,0
+		lineageTag: f73ad506-8e39-4997-b2bc-cc60ce7fc2cc
+
+	measure 'BEV point' = IF(IF([Annual],SELECTEDVALUE(Dates[Year])=[Selected year],SELECTEDVALUE(Dates[Number])=[Selected month]),[Battery electric])
+		formatString: #,0
+		lineageTag: 27b56aad-566b-4ee6-8217-45e388edf018
+
+	measure 'BEV total' = CALCULATE([Displayed],KEEPFILTERS(Technology[powertrain]="BEV"))
+		formatString: #,0
+		lineageTag: 52ceaa9d-18b1-4b89-ae90-64bb77120b0b
+
+	measure 'Plug-in hybrid' = CALCULATE([Axis value],KEEPFILTERS(Technology[powertrain]="PHEV"))
+		formatString: #,0
+		lineageTag: 691c9df5-6172-49bc-8f78-24459105536a
+
+	measure 'PHEV point' = IF(IF([Annual],SELECTEDVALUE(Dates[Year])=[Selected year],SELECTEDVALUE(Dates[Number])=[Selected month]),[Plug-in hybrid])
+		formatString: #,0
+		lineageTag: 748ea637-dae1-48dc-bca5-bb25daa9aa74
+
+	measure 'PHEV total' = CALCULATE([Displayed],KEEPFILTERS(Technology[powertrain]="PHEV"))
+		formatString: #,0
+		lineageTag: 0dd0069a-25ba-45d1-9bd4-1be8050e7548
+
+	measure Units = "Purchases"
+		lineageTag: 85527b01-be9d-4fc8-91c7-5659ee3d56f0
+
+	measure Heading = IF([Annual],"Annual purchases","Monthly purchases")
+		lineageTag: 4b9e90a1-1d53-4bd8-a686-2abc730f0b51
+
+	measure Summary = [Period label] & "     |     " & [Units] & "   " & FORMAT([Displayed],"#,0") & "     |     BEV   " & FORMAT([BEV total],"#,0") & "     |     PHEV   " & FORMAT([PHEV total],"#,0")
+		lineageTag: 0bc54942-4a2b-40c3-ad63-89daaaab369f
+
+	measure Growth =
+
+			VAR mom = [Previous growth]
+			VAR yoy = [Last year growth]
+			RETURN
+			    IF(
+			        [Total] > 0,
+			        IF(
+			            NOT [Annual],
+			            "MoM   " &
+			            IF(
+			                ISBLANK(mom),
+			                "–",
+			                FORMAT(mom, "+0.0%;-0.0%;0%")
+			            ) & "      "
+			        ) &
+			        "YoY   " &
+			        IF(
+			            ISBLANK(yoy),
+			            "–",
+			            FORMAT(yoy, "+0.0%;-0.0%;0%")
+			        )
+			    )
+		lineageTag: 2561f257-2249-4936-be73-1b849e07482f
+
+	measure 'Left brand' = VAR pool = FILTER(ALL(Vehicle[make]),[Total]>0) VAR best = TOPN(1,pool,[Total],DESC,Vehicle[make],ASC) RETURN SELECTEDVALUE(LeftChoice[make],MAXX(best,Vehicle[make]))
+		lineageTag: 064d6bee-639c-4872-9dd6-1ae3b385a17d
+
+	measure 'Left model' = IF(ISFILTERED(LeftChoice[model]),SELECTEDVALUE(LeftChoice[model]))
+		lineageTag: f3d2d537-08c6-46e1-aedb-a141cb9bb25a
+
+	measure 'Left name' = [Left brand] & IF(NOT ISBLANK([Left model])," · " & [Left model])
+		lineageTag: 44bd903d-5626-41ab-95f6-ba29ba260705
+
+	measure 'Left series' = VAR brand = [Left brand] VAR trimName = [Left model] RETURN IF(NOT ISBLANK(brand),CALCULATE([Axis value],FILTER(ALL(Vehicle),Vehicle[make]=brand && (ISBLANK(trimName) || Vehicle[model]=trimName))))
+		formatString: #,0
+		lineageTag: 2653fe77-8086-4f4b-8b7f-bb5168866fc3
+
+	measure 'Left count' = VAR brand = [Left brand] VAR trimName = [Left model] RETURN IF(NOT ISBLANK(brand),CALCULATE([Total],FILTER(ALL(Vehicle),Vehicle[make]=brand && (ISBLANK(trimName) || Vehicle[model]=trimName))))
+		formatString: #,0
+		lineageTag: 614ee796-e90a-4641-a2d0-3a93e0ae7ca1
+
+	measure 'Right brand' = VAR pool = FILTER(ALL(Vehicle[make]),[Total]>0 && Vehicle[make]<>[Left brand]) VAR best = TOPN(1,pool,[Total],DESC,Vehicle[make],ASC) RETURN SELECTEDVALUE(RightChoice[make],MAXX(best,Vehicle[make]))
+		lineageTag: 5d1e20aa-0db6-48b4-8a31-e9ae12a49aa6
+
+	measure 'Right model' = IF(ISFILTERED(RightChoice[model]),SELECTEDVALUE(RightChoice[model]))
+		lineageTag: 29372b54-398b-4051-8013-c0d6bd7f384b
+
+	measure 'Right name' = [Right brand] & IF(NOT ISBLANK([Right model])," · " & [Right model])
+		lineageTag: 1f72a69b-2f4f-4585-adbb-4f5812fa66b5
+
+	measure 'Right series' = VAR brand = [Right brand] VAR trimName = [Right model] RETURN IF(NOT ISBLANK(brand),CALCULATE([Axis value],FILTER(ALL(Vehicle),Vehicle[make]=brand && (ISBLANK(trimName) || Vehicle[model]=trimName))))
+		formatString: #,0
+		lineageTag: 759711ba-ab3f-4fb5-b432-79595176cdc4
+
+	measure 'Right count' = VAR brand = [Right brand] VAR trimName = [Right model] RETURN IF(NOT ISBLANK(brand),CALCULATE([Total],FILTER(ALL(Vehicle),Vehicle[make]=brand && (ISBLANK(trimName) || Vehicle[model]=trimName))))
+		formatString: #,0
+		lineageTag: fb536f26-c3dd-41d5-926c-8390ff0e377d
+
+	measure Comparison = [Period label] & "    |    " & [Left name] & "   " & FORMAT([Left count],"#,0") & "    |    " & [Right name] & "   " & FORMAT([Right count],"#,0")
+		lineageTag: f29eff2f-b0a8-49cf-a793-e7d7962b7e92
+
+	measure Gap = SWITCH(TRUE(),ISBLANK([Left brand]) || ISBLANK([Right brand]),"Broaden the dealership or powertrain filter, or select two models.",[Left name]=[Right name],"Choose a different brand or model on one side.","Absolute gap   " & FORMAT(ABS([Left count]-[Right count]),"#,0") & "   ·   " & [Caption])
+		lineageTag: 4b13425a-d5a7-428a-8847-3e632afcbe44
+
+	measure 'Battery electric detail' =
+
+			VAR n = [Battery electric]
+			RETURN
+			    IF(
+			        ISBLANK(n),
+			        "–",
+			        FORMAT(n, "#,0")
+			    )
+		lineageTag: 591f427a-ba91-4354-9227-b63fdb9dc409
+
+	measure 'Plug-in hybrid detail' =
+
+			VAR n = [Plug-in hybrid]
+			RETURN
+			    IF(
+			        ISBLANK(n),
+			        "–",
+			        FORMAT(n, "#,0")
+			    )
+		lineageTag: 5f32f8e3-e6e9-4667-b896-2808e1bbafeb
+
+	measure 'Left detail' = [Left name] & "    " & FORMAT([Left series],"#,0")
+		lineageTag: 65a06919-5c94-4282-8548-47a0abbd811d
+
+	measure 'Right detail' = [Right name] & "    " & FORMAT([Right series],"#,0")
+		lineageTag: 8cce4116-1b22-429b-b478-094c7161005a
+
+	column month_start
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 9203c923-95ef-4798-910f-6e43ea2c4a6b
+		summarizeBy: none
+		sourceColumn: month_start
+
+		changedProperty = IsHidden
+
+	column province
+		dataType: string
+		lineageTag: d3e08717-e128-4ff6-9d8f-d1e3283fa4d9
+		summarizeBy: none
+		sourceColumn: province
+
+	column make
+		dataType: string
+		lineageTag: 2798955e-b1ae-470d-833b-61317d86f7a4
+		summarizeBy: none
+		sourceColumn: make
+
+	column model
+		dataType: string
+		lineageTag: 544a87d5-0b0b-46d5-876b-9001a5293714
+		summarizeBy: none
+		sourceColumn: model
+
+	column vehicle_key
+		dataType: string
+		lineageTag: 44a2a294-e0c6-4abf-a713-4ac8eebcbcba
+		summarizeBy: none
+		sourceColumn: vehicle_key
+
+	column powertrain
+		dataType: string
+		lineageTag: a985d6ac-f4ad-408d-a7c8-60e0ab564568
+		summarizeBy: none
+		sourceColumn: powertrain
+
+	column request_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 799a201e-6af0-4d25-b82f-82b686ba0809
+		summarizeBy: sum
+		sourceColumn: request_count
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Requests = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(
+				        "localhost:55438",
+				        "postgres",
+				        [
+				            Query = "
+				                SELECT
+				                    month_start,
+				                    province,
+				                    make,
+				                    model,
+				                    vehicle_key,
+				                    powertrain,
+				                    request_count
+				                FROM izev.monthly
+				            "
+				        ]
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation

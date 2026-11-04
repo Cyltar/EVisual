@@ -1,0 +1,152 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 9.1397846898724957,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 618.41552900524425,
+            "y": 514.47509360312063
+          },
+          "nodeIndex": "Dates",
+          "nodeLineageTag": "d3756d0a-cd5f-4b50-8f8c-0ac5cd3dca89",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 618.4450815660341,
+            "y": 94.523647183882417
+          },
+          "nodeIndex": "Geography",
+          "nodeLineageTag": "35d144e5-46e4-41fa-94af-05077e841303",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 988.1841975660343,
+            "y": 71.927083909373238
+          },
+          "nodeIndex": "LeftChoice",
+          "nodeLineageTag": "7ca86e23-f459-4067-8b12-d49357539fc1",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 983.9699945660343,
+            "y": 222.50976890937324
+          },
+          "nodeIndex": "Months",
+          "nodeLineageTag": "e47d6e77-248b-49fb-bf20-04132af56ee3",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 988.06335656603437,
+            "y": 378.00620990937324
+          },
+          "nodeIndex": "Period",
+          "nodeLineageTag": "a93dc7b2-b473-4fba-92f1-414de5db6d4e",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 334.24071039886519,
+            "y": 195.13523119184003
+          },
+          "nodeIndex": "Requests",
+          "nodeLineageTag": "6eec5c1c-7727-497c-8332-ad3f97f98129",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 986.84203556603438,
+            "y": 505.95952890937326
+          },
+          "nodeIndex": "RightChoice",
+          "nodeLineageTag": "3bc63feb-2039-427a-ae7e-82c8147f8b96",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 264.94947607775549
+          },
+          "nodeIndex": "Technology",
+          "nodeLineageTag": "d24d24b4-702d-4668-8a46-191fa0b1fc3a",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 334.19700645300713,
+            "y": -50
+          },
+          "nodeIndex": "Vehicle",
+          "nodeLineageTag": "84d9bf11-ee62-4e57-987c-586056c4ff86",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 983.84912653415836,
+            "y": 668.54221390937323
+          },
+          "nodeIndex": "Years",
+          "nodeLineageTag": "acb09ba6-3d3f-4ceb-9383-2e459d2d1fe2",
+          "size": {
+            "height": 145,
+            "width": 239.31468300000029
+          },
+          "zIndex": 11
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 124,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

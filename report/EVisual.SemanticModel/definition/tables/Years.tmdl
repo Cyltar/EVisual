@@ -1,0 +1,19 @@
+table Years
+	lineageTag: acb09ba6-3d3f-4ceb-9383-2e459d2d1fe2
+
+	column Year
+		dataType: double
+		formatString: 0
+		lineageTag: 1f1fdd52-5fd5-4baa-86bd-a2b032ba5065
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Years = m
+		mode: import
+		source = Table.Distinct(Table.SelectColumns(Dates,{"Year"}))
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,26 @@
+table Months
+	lineageTag: e47d6e77-248b-49fb-bf20-04132af56ee3
+
+	column Number
+		dataType: double
+		formatString: 0
+		lineageTag: 39137ace-b2b4-4fe9-b46c-18efeac3905c
+		summarizeBy: sum
+		sourceColumn: Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: d8774b99-607e-4891-97c0-19ad804cb5bc
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: Number
+
+	partition Months = m
+		mode: import
+		source = Table.Distinct(Table.SelectColumns(Dates,{"Number","Month"}))
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

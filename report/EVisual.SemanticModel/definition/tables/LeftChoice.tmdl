@@ -1,0 +1,22 @@
+table LeftChoice
+	lineageTag: 7ca86e23-f459-4067-8b12-d49357539fc1
+
+	column make
+		dataType: string
+		lineageTag: f9f05692-c2eb-429e-8c7c-1233b27ab99d
+		summarizeBy: none
+		sourceColumn: make
+
+	column model
+		dataType: string
+		lineageTag: 67dcc7db-1f4c-4d64-ac0d-ed243b2accf2
+		summarizeBy: none
+		sourceColumn: model
+
+	partition LeftChoice = m
+		mode: import
+		source = Table.Distinct(Table.SelectColumns(Requests, {"make", "model"}))
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

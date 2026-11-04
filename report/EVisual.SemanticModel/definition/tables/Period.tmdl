@@ -1,0 +1,16 @@
+table Period
+	lineageTag: a93dc7b2-b473-4fba-92f1-414de5db6d4e
+
+	column Period
+		dataType: string
+		lineageTag: 428c85cb-7565-40a0-953d-b04d5f79b7a2
+		summarizeBy: none
+		sourceColumn: Period
+
+	partition Period = m
+		mode: import
+		source = #table(type table [Period=text],{{"Monthly"},{"Annual"}})
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

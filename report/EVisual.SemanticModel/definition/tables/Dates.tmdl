@@ -1,0 +1,72 @@
+table Dates
+	lineageTag: 434560e6-0fdb-40bb-87a3-cbfd839b4175
+
+	column Day
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: a5c6ffc0-70a7-4394-9725-bbeaeb4e4855
+		summarizeBy: none
+		sourceColumn: Day
+
+		variation Variation
+			isDefault
+			relationship: 0f866e5b-9dd9-4c0b-b972-f7d889a4822d
+			defaultHierarchy: LocalDateTable_02b951f4-0190-405d-a6ac-0f6944a601e8.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Start
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 9a917fc3-b48f-41b6-bb29-d7f75f24fa05
+		summarizeBy: none
+		sourceColumn: Start
+
+		variation Variation
+			isDefault
+			relationship: cc61c73c-3fdb-467f-b11a-41c479c24e92
+			defaultHierarchy: LocalDateTable_944c6cfe-7ee3-4d6c-94d4-10b3ba61e8cc.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: double
+		formatString: 0
+		lineageTag: adcd83d5-32bc-4fcc-b351-b4a8079177dd
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Number
+		dataType: double
+		isHidden
+		formatString: 0
+		lineageTag: ef9c3902-3a4f-4609-9680-8b8a183b1549
+		summarizeBy: sum
+		sourceColumn: Number
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: bd5a9f6e-6caf-4be5-bc52-27f7352b9ea7
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: Number
+
+	partition Dates = m
+		mode: import
+		source = Table.FromRows(List.Transform(List.Dates(#date(2022,1,1),1096,#duration(1,0,0,0)), each {_,Date.StartOfMonth(_),Date.Year(_),Date.Month(_),Date.ToText(_, "MMM","en-CA")}),type table [Day=date,Start=date,Year=number,Number=number,Month=text])
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation

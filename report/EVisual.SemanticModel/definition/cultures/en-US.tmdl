@@ -1,0 +1,94 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "requests.battery_electric_detail": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Requests",
+			          "ConceptualProperty": "Battery electric detail"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Battery electric": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "requests.plugin_hybrid_detail": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Requests",
+			          "ConceptualProperty": "Plug-in hybrid detail"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Plug-in hybrid": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "requests.left_detail": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Requests",
+			          "ConceptualProperty": "Left detail"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Left": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "requests.right_detail": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Requests",
+			          "ConceptualProperty": "Right detail"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Right": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json

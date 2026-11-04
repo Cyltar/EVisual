@@ -1,0 +1,27 @@
+table Geography
+	lineageTag: 9168e499-35f3-468f-b6a6-7cbe2be9e596
+
+	column province
+		dataType: string
+		isHidden
+		lineageTag: 80ba1342-549b-4429-bf98-f3a74ca711f5
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: province
+
+		changedProperty = IsHidden
+
+	column Country
+		dataType: string
+		lineageTag: de43a626-dab7-419a-aa88-a0f4521a0816
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: Country
+
+	partition Geography = m
+		mode: import
+		source = Table.AddColumn(Table.Distinct(Table.SelectColumns(Requests, {"province"})), "Country", each "Canada", type text)
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

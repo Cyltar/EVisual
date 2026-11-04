@@ -1,0 +1,35 @@
+table Vehicle
+	lineageTag: aa19d363-56f2-4479-be21-dd332437778c
+
+	column vehicle_key
+		dataType: string
+		isHidden
+		lineageTag: 6a4107e3-5ddc-4a5d-984f-667c38757bbb
+		summarizeBy: none
+		sourceColumn: vehicle_key
+
+		changedProperty = IsHidden
+
+	column make
+		dataType: string
+		lineageTag: bd275f72-f908-4339-9637-b851a0ebe7bc
+		summarizeBy: none
+		sourceColumn: make
+
+		changedProperty = IsHidden
+
+	column model
+		dataType: string
+		lineageTag: 960dffe8-e73e-4084-91ad-e8f839d649cd
+		summarizeBy: none
+		sourceColumn: model
+
+		changedProperty = IsHidden
+
+	partition Vehicle = m
+		mode: import
+		source = Table.Distinct(Table.SelectColumns(Requests, {"vehicle_key", "make", "model"}))
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

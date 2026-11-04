@@ -1,0 +1,22 @@
+table RightChoice
+	lineageTag: 3bc63feb-2039-427a-ae7e-82c8147f8b96
+
+	column make
+		dataType: string
+		lineageTag: 945050ed-fabf-4898-b383-7372f78bcf8e
+		summarizeBy: none
+		sourceColumn: make
+
+	column model
+		dataType: string
+		lineageTag: 1e5cd30a-3ea6-4043-a4bc-c5f377510256
+		summarizeBy: none
+		sourceColumn: model
+
+	partition RightChoice = m
+		mode: import
+		source = Table.Distinct(Table.SelectColumns(Requests, {"make", "model"}))
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

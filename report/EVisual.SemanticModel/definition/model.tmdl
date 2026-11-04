@@ -1,0 +1,29 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-CA
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
+
+annotation PBI_QueryOrder = ["Requests","Vehicle","Geography","Technology","LeftChoice","RightChoice","Dates","Years","Months","Period"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+ref table Requests
+ref table Vehicle
+ref table Geography
+ref table Technology
+ref table LeftChoice
+ref table RightChoice
+ref table Dates
+ref table Years
+ref table Months
+ref table Period
+ref table DateTableTemplate_218cd430-9e19-463d-bcb2-0a0e5d61d62f
+ref table LocalDateTable_02b951f4-0190-405d-a6ac-0f6944a601e8
+ref table LocalDateTable_944c6cfe-7ee3-4d6c-94d4-10b3ba61e8cc
+
+ref cultureInfo en-US

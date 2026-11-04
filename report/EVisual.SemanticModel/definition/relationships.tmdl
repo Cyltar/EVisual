@@ -1,0 +1,25 @@
+relationship a22c4730-a212-5ce1-80a6-5e534af9b3ba
+	fromColumn: Requests.vehicle_key
+	toColumn: Vehicle.vehicle_key
+
+relationship 8414e2d6-0e4d-5a81-80d8-3c262e2aca21
+	fromColumn: Requests.province
+	toColumn: Geography.province
+
+relationship 86752ea6-78dd-5337-9c77-060734586aea
+	fromColumn: Requests.powertrain
+	toColumn: Technology.powertrain
+
+relationship 36b60ec8-1bde-5a80-886f-e2435616e035
+	fromColumn: Requests.month_start
+	toColumn: Dates.Day
+
+relationship 0f866e5b-9dd9-4c0b-b972-f7d889a4822d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dates.Day
+	toColumn: LocalDateTable_02b951f4-0190-405d-a6ac-0f6944a601e8.Date
+
+relationship cc61c73c-3fdb-467f-b11a-41c479c24e92
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dates.Start
+	toColumn: LocalDateTable_944c6cfe-7ee3-4d6c-94d4-10b3ba61e8cc.Date
