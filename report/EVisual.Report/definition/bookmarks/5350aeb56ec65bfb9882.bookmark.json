@@ -1,0 +1,193 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.3.0/schema.json",
+  "displayName": "Monthly",
+  "name": "5350aeb56ec65bfb9882",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "7b3fed7164235a22a089",
+      "f947a6d102565527a47a",
+      "afe56729d7bb5b81826e",
+      "fd7e1d7994085a9aab9b",
+      "fab4678c9ee2574ca6ea",
+      "2538797136c25b11b996",
+      "b514f2c66b95540f8ac3",
+      "62030cd0a6845fe5ad34",
+      "fd378c990d115406b858",
+      "7e0081459a6b539b9b0c",
+      "7097b0d3d2165e14b621",
+      "d089b6ce8e9e5a1d97ff"
+    ],
+    "suppressActiveSection": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "8041d6f7f8e0576cb823",
+    "sections": {
+      "297aea35514652079221": {
+        "visualContainers": {
+          "7b3fed7164235a22a089": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "f947a6d102565527a47a": {
+            "singleVisual": {
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "s",
+                                "Entity": "Period",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "s"
+                                            }
+                                          },
+                                          "Property": "Period"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'Monthly'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "afe56729d7bb5b81826e": {
+            "singleVisual": {}
+          },
+          "fd7e1d7994085a9aab9b": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        }
+      },
+      "a001b9e11ea655aca891": {
+        "visualContainers": {}
+      },
+      "a56c1b5d99bf5463b842": {
+        "visualContainers": {
+          "b514f2c66b95540f8ac3": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "62030cd0a6845fe5ad34": {
+            "singleVisual": {
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "s",
+                                "Entity": "Period",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "s"
+                                            }
+                                          },
+                                          "Property": "Period"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'Monthly'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "fd378c990d115406b858": {
+            "singleVisual": {}
+          },
+          "7e0081459a6b539b9b0c": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        }
+      },
+      "8041d6f7f8e0576cb823": {
+        "visualContainers": {}
+      }
+    }
+  }
+}

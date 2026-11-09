@@ -1,0 +1,579 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.3.0/schema.json",
+  "displayName": "Reset",
+  "name": "c29b100d884951cea108",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "aa31f92e38e65569a027",
+      "1a8ffa4b0942591885f7",
+      "d334e78f2ad15a6bbc36",
+      "df720f1e5cfd5e0da3a2",
+      "c76b39f73cec5710b114",
+      "6bfb399aca34553da2f4",
+      "6a4939d650015024b395",
+      "0cfcb3abcd6f58148e3c",
+      "f947a6d102565527a47a",
+      "692cd006e3205e1699d3",
+      "7b3fed7164235a22a089",
+      "53777a9adf815e7c8e69",
+      "da67e73678b85f2582c3",
+      "3ea1b76f4685568cad42",
+      "afe56729d7bb5b81826e",
+      "fd7e1d7994085a9aab9b",
+      "eaee5b9d1bdc5ff482f4",
+      "ee5a92e0e3985ad8a0f5",
+      "8b7b6ba17eae5ccfafae",
+      "111b3b85de695d7b973c",
+      "e2c80b19e4e35f88888e",
+      "76f39d1c5c635e4a9234",
+      "7444ca5566a25a79adcc",
+      "12b5d36041195349a32b",
+      "59ba431929e157b0a85d",
+      "922faff03d565fbeaec1",
+      "2538797136c25b11b996",
+      "a6f796c4b2f55f40a979",
+      "fab4678c9ee2574ca6ea",
+      "16af2f9fc9a557a0b622",
+      "63c735c49f14573f9d86",
+      "8f42d4f16cd45b8095d2",
+      "ad43abc089e15c59ae20",
+      "ef1a9726cbf15d55b373",
+      "24717bf6018350d29729",
+      "c9037ba1ee7d5eaf90ed",
+      "98062440ffc65c149244",
+      "ddd01b559fc55c96bc4b",
+      "e8f6e586179056bcbc13",
+      "6bdcdddf6f0753f9a378",
+      "42ecb4cf643a5d9dbdb7",
+      "c9b9367c54075dd59b1d",
+      "d697311535775a238d21",
+      "216bf81f5fde531986ca",
+      "422d1806fbe656d38bc9",
+      "62030cd0a6845fe5ad34",
+      "2bb6e7e17f18578a9544",
+      "b514f2c66b95540f8ac3",
+      "369a357a17275cebb5ac",
+      "88a99e3952b059678284",
+      "a1d7a74e67c355f1a0ce",
+      "bab0b54d11695998934c",
+      "0b7323febe3450c5a0b0",
+      "8243f48c5e4450569fa3",
+      "fd378c990d115406b858",
+      "7e0081459a6b539b9b0c",
+      "481b4476931c5cebb7a5",
+      "7afc6e2cf4955af79f34",
+      "cf556a96fa4651f89bac",
+      "6ff6a79e4db657dbb31e",
+      "863f676c1d4f52b98bdb",
+      "e7c70e49190659a7acc9",
+      "1b9ed230c3fd5a1a9d29",
+      "75dac14c34f3533ea8c5",
+      "7e8699d63a1a59c289b9",
+      "08111e75e7ce599d8739",
+      "d089b6ce8e9e5a1d97ff",
+      "82b22112a31f5e848b48",
+      "7097b0d3d2165e14b621",
+      "ad91054d0f5d58eea171",
+      "f53e91e84228573eb64c",
+      "3ae713a82964573e942f",
+      "f33a99a87ef05a3bbb35",
+      "bb39a8e29e48592092a5",
+      "217ac47ed8bd51b9bead",
+      "08eb98f798005dfc8e49",
+      "c8d18fd0487b5778b5e0"
+    ],
+    "suppressActiveSection": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "8041d6f7f8e0576cb823",
+    "sections": {
+      "297aea35514652079221": {
+        "visualContainers": {
+          "aa31f92e38e65569a027": {
+            "singleVisual": {}
+          },
+          "1a8ffa4b0942591885f7": {
+            "singleVisual": {}
+          },
+          "d334e78f2ad15a6bbc36": {
+            "singleVisual": {}
+          },
+          "df720f1e5cfd5e0da3a2": {
+            "singleVisual": {
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "s",
+                                "Entity": "Years",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "s"
+                                            }
+                                          },
+                                          "Property": "Year"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "2024L"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "c76b39f73cec5710b114": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "6bfb399aca34553da2f4": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "6a4939d650015024b395": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "f947a6d102565527a47a": {
+            "singleVisual": {
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "s",
+                                "Entity": "Period",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "s"
+                                            }
+                                          },
+                                          "Property": "Period"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'Monthly'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "692cd006e3205e1699d3": {
+            "singleVisual": {
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "s",
+                                "Entity": "Months",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "s"
+                                            }
+                                          },
+                                          "Property": "Month"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'Dec'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        "orientation": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "1D"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "7b3fed7164235a22a089": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "53777a9adf815e7c8e69": {
+            "singleVisual": {}
+          },
+          "da67e73678b85f2582c3": {
+            "singleVisual": {}
+          },
+          "afe56729d7bb5b81826e": {
+            "singleVisual": {}
+          },
+          "fd7e1d7994085a9aab9b": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "eaee5b9d1bdc5ff482f4": {
+            "singleVisual": {}
+          },
+          "ee5a92e0e3985ad8a0f5": {
+            "singleVisual": {}
+          }
+        }
+      },
+      "a001b9e11ea655aca891": {
+        "visualContainers": {}
+      },
+      "a56c1b5d99bf5463b842": {
+        "visualContainers": {
+          "e8f6e586179056bcbc13": {
+            "singleVisual": {}
+          },
+          "6bdcdddf6f0753f9a378": {
+            "singleVisual": {}
+          },
+          "42ecb4cf643a5d9dbdb7": {
+            "singleVisual": {}
+          },
+          "c9b9367c54075dd59b1d": {
+            "singleVisual": {
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "s",
+                                "Entity": "Years",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "s"
+                                            }
+                                          },
+                                          "Property": "Year"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "2024L"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "d697311535775a238d21": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "216bf81f5fde531986ca": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "62030cd0a6845fe5ad34": {
+            "singleVisual": {
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "s",
+                                "Entity": "Period",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "s"
+                                            }
+                                          },
+                                          "Property": "Period"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'Monthly'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "2bb6e7e17f18578a9544": {
+            "singleVisual": {
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "s",
+                                "Entity": "Months",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "s"
+                                            }
+                                          },
+                                          "Property": "Month"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'Dec'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        "orientation": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "1D"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "b514f2c66b95540f8ac3": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "369a357a17275cebb5ac": {
+            "singleVisual": {}
+          },
+          "88a99e3952b059678284": {
+            "singleVisual": {}
+          },
+          "a1d7a74e67c355f1a0ce": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "bab0b54d11695998934c": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "0b7323febe3450c5a0b0": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "8243f48c5e4450569fa3": {
+            "singleVisual": {
+              "visualType": "slicer"
+            }
+          },
+          "fd378c990d115406b858": {
+            "singleVisual": {}
+          },
+          "7e0081459a6b539b9b0c": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "481b4476931c5cebb7a5": {
+            "singleVisual": {}
+          },
+          "7afc6e2cf4955af79f34": {
+            "singleVisual": {}
+          }
+        }
+      },
+      "8041d6f7f8e0576cb823": {
+        "visualContainers": {}
+      }
+    }
+  }
+}
